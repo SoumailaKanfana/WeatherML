@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherNow — App Météo</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Application météo moderne : température, vent, humidité, prévisions, et icônes dynamiques.">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Weather<span>ByKanfana</span></h1>
+    <form id="search-form" autocomplete="off" aria-label="Recherche de ville">
+      <input id="city-input" type="text" placeholder="Rechercher une ville… (ex: Bamako)" aria-label="Ville" />
+      <button type="submit" title="Chercher">🔎</button>
+      <button type="button" id="loc-btn" title="Ma position">📍</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <!-- Carte météo du moment -->
+    <section id="current" class="card" aria-live="polite">
+      <div class="current-top">
+        <div>
+          <h2 id="place">—</h2>
+          <p id="desc">—</p>
+          <div class="badges">
+            <span id="badge-time">—</span>
+            <span id="badge-country">—</span>
+          </div>
+        </div>
+        <div class="temp-block">
+          <img id="icon" alt="Icône météo" />
+          <div class="temps">
+            <span id="temp">—°C</span>
+            <small id="feels">Ressenti —°C</small>
+          </div>
+        </div>
+      </div>
+      <div class="current-grid">
+        <div class="metric">
+          <div class="label">Humidité</div>
+          <div class="value" id="humidity">—%</div>
+        </div>
+        <div class="metric">
+          <div class="label">Vent</div>
+          <div class="value" id="wind">— km/h</div>
+        </div>
+        <div class="metric">
+          <div class="label">Pression</div>
+          <div class="value" id="pressure">— hPa</div>
+        </div>
+        <div class="metric">
+          <div class="label">Nuages</div>
+          <div class="value" id="clouds">—%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prévisions 5 jours (un point par jour) -->
+    <section class="card">
+      <h3>Prévisions (5 jours)</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+
+    <!-- Erreurs / Infos -->
+    <section id="message" class="message" hidden></section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Fait par <strong>Soumaïla Kanfana</strong> - Données : OpenWeatherMap</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
